@@ -202,6 +202,10 @@ h3 small{font:500 18px/1.2 "Noto Sans KR",sans-serif;letter-spacing:0;color:var(
 .signs .s{font-size:21px;letter-spacing:-.04em}
 .signs span{display:block;padding:9px 4px 4px;font-weight:700;font-size:18px;line-height:1.3}
 .card>div{display:flex;flex-direction:column;padding:0 0 calc(18px + env(safe-area-inset-bottom))}
+.card.st .jp{flex:none;padding:11px 16px;font-size:clamp(31px,9vw,50px);line-height:1.32}.card.st>div{padding-bottom:env(safe-area-inset-bottom)}.card.st .ko{padding-bottom:8px}.sr{display:flex;align-items:center;gap:12px;padding:8px 20px 0}.st .sr .snd{flex:1;padding:0;font-size:20px;line-height:1.35}.st .ttl{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;padding:12px 20px 10px}.st .ttl h2{font-size:29px}.st .ttl p{margin:0;font-size:18px}.st .way{padding-top:18px}
+.late{position:relative;display:flex;align-items:center;gap:10px;width:calc(100% - 40px);margin:2px 20px 12px;min-height:56px;padding:8px 16px;background:#ffe08a;font-size:21px;text-align:left;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)}.late b{flex:1;font-weight:900}.late .ic{width:28px;height:28px;color:var(--red);--k:#ffe08a}
+.lt{margin:0 20px 22px;border-top:3px solid var(--c);padding-top:14px}.lt h3{background:none;padding:0;margin:0;font-size:20px;color:var(--gray)}.lt>p{font-weight:900;font-size:24px;line-height:1.3;color:var(--c);text-wrap:balance}
+.lt ul{list-style:none;margin:12px 0 0;padding:0}.lt .facts{margin:10px 0 0}.lt li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:14px;padding:9px 0;border-top:2px dotted #a9b2c3}.lt time{font-weight:700;font-size:20px;line-height:1.35;font-variant-numeric:tabular-nums}.lt strong{display:block;font-weight:900;font-size:21px;line-height:1.3}.lt small{display:block;font-size:18px;line-height:1.35;color:var(--gray);text-wrap:balance}
 .card .ko{font-weight:700;font-size:22px;padding:2px 20px 12px;color:var(--gray)}
 .card .jp{flex:1;position:relative;isolation:isolate;margin:0 14px;display:flex;flex-direction:column;justify-content:center;font:900 clamp(33px,10vw,58px)/1.4 "Noto Sans JP","Noto Sans KR",sans-serif;padding:22px 18px;word-break:normal;background:var(--c);--r:20px}
 .card .jp::before{content:"";position:absolute;inset:5px;z-index:-1;background:#fff}
@@ -284,6 +288,7 @@ nav [aria-current]{color:#fff;--k:var(--c);background:var(--c)}nav [data-tab=sos
   <symbol id="phone" viewBox="0 0 24 24"><path d="M20 15.400c-1.200 0-2.400-.2-3.500-.6-.4-.1-.7 0-1 .2l-1.600 2a15 15 0 0 1-6.900-6.800l2-1.700c.2-.3.300-.7.200-1A11 11 0 0 1 8.600 4c0-.6-.4-1-1-1H4.200C3.700 3 3 3.200 3 4c0 9.300 7.700 17 17 17 .7 0 1-.6 1-1.200v-3.400c0-.6-.4-1-1-1z"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.300 7 13 7 13s7-7.700 7-13a7 7 0 0 0-7-7zm0 9.700a2.700 2.700 0 1 1 0-5.400 2.700 2.700 0 0 1 0 5.400z"/></symbol>
   <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9zM16.500 12c0-1.800-1-3.300-2.500-4v8c1.500-.7 2.500-2.200 2.500-4zM14 3.200v2.100a7 7 0 0 1 0 13.400v2.100a9 9 0 0 0 0-17.600z"/></symbol>
+  <symbol id="clock" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20"/><path d="M24 12.500V25l8 5.500" fill="none" stroke="var(--k,#fff)" stroke-width="4.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="sim" viewBox="0 0 48 48"><path d="M13 4h17l10 10v26a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4z"/><path d="M16 23h17v15H16zM24.500 23v15M16 30.500h17" fill="none" stroke="var(--k,#fff)" stroke-width="2.600"/></symbol>
   <symbol id="burger" viewBox="0 0 48 48"><path d="M5 21C5 12 13.500 7 24 7s19 5 19 14z"/><rect x="3" y="25" width="42" height="6" rx="3"/><path d="M5 35h38v2a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z"/></symbol>
   <symbol id="noodle" viewBox="0 0 48 48"><path d="M4 23h40c0 8.500-4.800 14.800-11.500 17.500V44h-17v-3.500C8.800 37.800 4 31.500 4 23z"/><path d="M18 19 38 4M27 19 44 9" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/></symbol>
@@ -345,7 +350,7 @@ const DAYS=[
   {time:'18:00',end:'18:30',ic:'ship',name:'배 출발',sub:'안전 훈련 먼저, 모두 가기'},
   {time:'18:30',end:'21:00',tm:'저녁',ic:'meal',name:'배에서 식사',sub:'7층 식당',go:'ship:in'}]},
  {id:'d1',land:'sasebo',date:'2027-01-01',n:'1',wk:'금',place:'사세보',when:'1월 1일 금요일',title:'사세보',city:'sasebo',dead:[['16:00','16:00까지 배로'],['18:00','지금 바로 배로','18:00 출발']],items:[
-  {time:'08:00',end:'09:00',ic:'ship',name:'사세보 도착',sub:'아침 먹고 여권, 방 카드 챙기기'},
+  {time:'08:00',end:'09:00',ic:'ship',name:'사세보 도착',sub:'8:15-8:30에 도착할 수 있어요<br>아침 먹고 여권, 방 카드 챙기기',late:'d1'},
   ride('09:20','09:40','aqua@sasebo','수족관까지','택시 15분'),
   {time:'09:40',end:'10:10',ic:'fish',name:'수족관',sub:'우미키라라',say:'four_t',intro:'이 바다에 사는 물고기와 해파리를 봐요',facts:[['값','네 명 5,660엔'],['할인','어머니 여권 보여주기']],map:'九十九島水族館 海きらら'},
   {time:'10:20',end:'10:40',ic:'dolphin',name:'돌고래 쇼',sub:'10:10까지 앉기',facts:[['어디','수족관 2층'],['놓치면','13:20에 또 해요']]},
@@ -357,7 +362,7 @@ const DAYS=[
   {time:'15:30',end:'18:00',ic:'ship',name:'배로 돌아가기',sub:'걸어서 5분',taxi:'miura',map:'佐世保港 三浦岸壁',facts:[['택시','길 건너 유리 건물 앞'],['간판','<span lang="ja"><span class="nb">新みなと</span><wbr><span class="nb">ターミナル</span></span>']],stand:'新みなとターミナルタクシー乗り場'},
   {time:'18:30',end:'21:00',tm:'저녁',ic:'meal',name:'배에서 식사',sub:'7층 식당',go:'ship:in'}]},
  {id:'d2',land:'beppu',date:'2027-01-02',n:'2',wk:'토',place:'벳푸',when:'1월 2일 토요일',title:'벳푸',city:'beppu',dead:[['16:00','16:00까지 배로'],['18:00','지금 바로 배로','18:00 출발']],items:[
-  {time:'08:00',end:'09:00',ic:'ship',name:'벳푸 도착',sub:'아침 먹고 여권, 방 카드 챙기기'},
+  {time:'08:00',end:'09:00',ic:'ship',name:'벳푸 도착',sub:'9:00-9:30에 도착할 수 있어요<br>아침 먹고 여권, 방 카드 챙기기',late:'d2'},
   ride('09:20','09:45','umi@beppu','우미지옥까지','택시 10분'),
   {time:'09:45',end:'10:35',ic:'pond',name:'우미지옥',sub:'파란 온천 연못',say:'four_t',intro:'98도 온천이 솟는 연못과 발 담그는 온천이 있어요',facts:[['값','네 명 2,000엔'],['간식','찜 푸딩 300엔']],map:'海地獄 別府',shop:'umicafe'},
   ride('10:45','11:30','hyotan@umi','온천까지','택시 5분'),
@@ -385,15 +390,30 @@ const SHIP={floor:[
 /* 걸어가는 길: 그림의 번호와 같은 차례 */
 const WAY={boat:{name:'유람선 타러 가기',sub:'수족관에서 걸어서 5분',time:'11:20',say:'va3',map:'九十九島パールシーリゾートターミナルビル',steps:[['수족관에서 나가기','들어온 문이 있는 쪽으로'],['광장에서 왼쪽으로','기념품 가게를 지나면 광장이에요'],['가게 앞에서 또 왼쪽으로','가게는 오른쪽, 숲은 왼쪽'],['가게가 끝나면 오른쪽 건물로','낮은 갈색 건물, 벽에 큰 그림이 있어요'],['그림 오른쪽 유리문으로 들어가기','안에서 표 사기, 네 명 8,800엔'],['11:30부터 줄 서서 하얀 배 타기','배로 가는 다리는 비탈이에요']],
  facts:[['간판','<span lang="ja"><span class="nb">遊覧船</span><wbr><span class="nb">ターミナル</span></span>'],['바닥','계단 없는 돌길'],['화장실','터미널 안에 있어요']]},
- /* 택시 타는 곳: 일정의 택시 줄에서 '목적지@여기'로 이어진다 */
+ /* 택시 타는 곳: 일정의 택시 줄 '목적지@여기'를 누르면 일본어 카드 아래에 바로 나온다 */
  sasebo:{name:'택시 타는 곳',sub:'사세보 배 앞',taxi:1,map:'佐世保港国際ターミナルビル',steps:[['배에서 내려 국제터미널로','여권 확인과 짐 검사'],['바다 반대쪽 문으로 나가기','바로 앞이 찻길이에요'],['문 앞 찻길에서 타기','택시가 길가에 서 있어요']],facts:[['없으면','직원에게 부탁하거나 GO로 부르기'],['다른 곳','사세보역 앞<br>걸어서 10분쯤']]},
  pearl:{name:'택시 타는 곳',sub:'유람선에서 걸어서 5분',taxi:1,map:'33.16151,129.68088',steps:[['가게를 왼쪽에 두고 걷기','유람선 타러 온 길을 되돌아가요'],['가게가 끝나면 오른쪽 찻길로','하얀 건물 navis가 마지막 가게예요'],['나무 지붕 정류장 옆에서 타기','정류장에서 수족관 반대쪽이에요']],facts:[['간판','<span lang="ja"><span class="nb">タクシー</span><wbr><span class="nb">のりば</span></span>'],['없으면','가게 직원에게 부탁하거나 GO로 부르기']]},
  beppu:{name:'택시 타는 곳',sub:'벳푸 배 앞',taxi:1,map:'33.30840,131.50370',steps:[['배에서 내려 하얀 건물 쪽으로','배 바로 앞에 있어요'],['건물 옆 주차장에서 타기','안 보이면 직원에게 물어보기']],facts:[['없으면','직원에게 부탁하거나 GO로 부르기']]}};
+/* 배에서 늦게 내렸을 때: 택시 타는 시각에 따라 [언제, 어떻게, [[시각, 할 일, 설명, 기사님께 보여줄 말]], 보여줄 글자]. 고른 점심에 맞춰 바뀐다 */
+const LATE={
+ d1(k){const mall=k&&EAT[k].a==='mall', eat=k?EAT[k].name:'수족관 옆 식당', to5=t=>[t,'5번가까지','택시 15분','gobangai@pearl'], back=t=>[t,'배로 돌아가기','걸어서 5분'];
+  return [
+  ['9:40 전에 택시 타면','일정 그대로 하기'],
+  ['9:40 지나면','돌고래 쇼를 13:20으로 미루기',[['바로','수족관까지','택시 15분','aqua@sasebo'],['이어서','수족관','나갈 때 손등에 도장 받기'],['12:00','유람선','11:30부터 줄 서기'],['13:20','돌고래 쇼','도장 보여주고 13:10까지 앉기'],...(mall?[to5('13:40'),['14:00','점심',eat]]:[['13:40','점심',eat],to5('14:40')]),['15:00','쇼핑','짧게 30분'],back('15:30')],
+   [['도장<br>받을 때','<span lang="ja"><span class="nb">再入館</span><wbr><span class="nb">したいです</span></span><br><span style="font-weight:500">직원에게 보여주기</span>']]],
+  ['10:30 지나면','유람선을 먼저 타기',[['바로','수족관 앞까지','택시 15분','aqua@sasebo'],['12:00','유람선','11:30부터 줄 서기'],['13:00','수족관','13:10까지 돌고래 쇼 자리에 앉기'],['13:20','돌고래 쇼','끝나고 수족관 보기'],...(mall?[to5('13:50'),['14:10','점심',eat],back('15:10')]:[['14:10','점심',eat],['15:10','배까지','쇼핑은 빼기','miura@pearl']])]]];},
+ d2(k){const p=EAT[k], kb=k==='koubou', cafe=p&&p.taxi==='umi', town=p&&p.a==='town', bath=['11:30','가족탕','늦었으면 직원에게 물어보기'], port=t=>[t,'배까지','택시 10분','beppuport'], on=['바로','효탄온천까지','택시 10분','hyotan@beppu'];
+  const lunch=x=>[...(p&&p.taxi?[['12:45',(cafe?'우미지옥':p.name)+'까지',`택시 ${p.min}분`,p.taxi]]:[]),['13:00','점심',x||(p?p.name:'')]], skip=[on,bath,...lunch(kb?'14:00 넘어 부르면 다른 식당 가기':''),port('14:30')];
+  return [['10:00 전에 택시 타면','일정 그대로 하기'],...(town?[['10:00 지나면','우미지옥 빼고 가족탕으로',skip]]:[
+  ['10:00 지나면','우미지옥을 점심 뒤로 미루기',[...(kb?[['바로','지옥찜공방까지','번호표 받아 두기','koubou@beppu'],['11:10','효탄온천까지','택시 5분','hyotan']]:[on]),['11:30','가족탕','1시간'],...lunch(),cafe?['14:00','우미지옥','점심 먹고 바로']:['14:10','우미지옥까지','14:30 지나면 빼기','umi'],port('14:50')]],
+  ['10:45 지나면',cafe?'가족탕으로 바로 가기':'우미지옥 빼고 가족탕으로',skip]])];}};
 /* 5번가 가게: 1월 1일 영업 */
 const MALL=[['규슈 과자 선물','九州銘菓','동쪽 1층'],['100엔숍 세리아','セリア','테라스 2층'],['300엔 잡화 3코인즈','3COINS+plus','동쪽 1층'],['약국 코코카라파인','ココカラファイン','동쪽 1층'],['수입 과자와 커피 칼디','カルディ','동쪽 1층'],['무인양품','無印良品','동쪽 1층']];
 
 /* ───────── 식당 ───────── m: 음식 [이름, 일본어], r: 추천 [이름, 메뉴판 일본어, 소리, 설명] ───────── */
 const CITY={sasebo:['사세보','1월 1일'],beppu:['벳푸','1월 2일']};
+/* 처음부터 넣어 두는 점심. 식당 화면에서 바꾸거나 뺄 수 있다 */
+const LIKE={beppu:'koubou'};
 const AREA={
  pearl:{city:'sasebo',name:'수족관 옆',sub:'걸어서 가요'},
  mall:{city:'sasebo',name:'사세보 5번가',sub:'배까지 걸어서 5분'},
@@ -420,7 +440,7 @@ const EAT={
  starbucks:{a:'mall',ic:'cup',k:'snack',name:'스타벅스',jp:'スターバックスコーヒー',sub:'커피',h:'09:00-20:00',ok:1,where:'테라스 1층',map:'スターバックス させぼ五番街',m:[['커피','コーヒー'],['빵','ペストリー'],['샌드위치','サンドイッチ']]},
  espresso:{a:'mall',ic:'cup',k:'snack west',name:'에스프레소 디웍스',jp:'ESPRESSO D WORKS',sub:'빵, 커피',h:'09:30-20:00',ok:1,where:'테라스 2층',map:'ESPRESSO D WORKS させぼ五番街',m:[['팬케이크','パンケーキ'],['크루아상','クロワッサン'],['식빵','食パン'],['케이크','ケーキ']]},
  johankei:{a:'hyotan',ic:'pot',k:'rice meat sea',name:'조한케이',jp:'源泉食堂 蒸汎景',sub:'솥밥, 온천 찜, 닭튀김',h:'11:00-22:00',note:'주문은 21:00까지',map:'ひょうたん温泉 別府',r:[['닭튀김','とり天','토리텐','얇은 튀김옷, 새콤한 간장'],['수제비 된장국','団子汁','단고지루','납작한 수제비와 채소 듬뿍'],['지옥찜 함박스테이크','蒸しハンバーグ','무시 한바구','온천 김으로 쪄요'],['찜 푸딩','地獄の釜出しプリン','지고쿠노 카마다시 푸린','온천 김으로 찐 달걀 푸딩']],more:'솥밥',m:[['도미솥밥','鯛釜めし'],['연어 연어알 솥밥','鮭といくらの親子釜めし'],['찐 채소','温野菜']]},
- koubou:{a:'kannawa',ic:'steamer',k:'sea meat rice',name:'지옥찜공방',jp:'地獄蒸し工房 鉄輪',sub:'온천 김에 직접 쪄 먹기',h:'10:00-19:00',ok:1,taxi:'koubou',min:5,note:'번호표를 받고 기다려요',map:'地獄蒸し工房 鉄輪',r:[['지옥찜','地獄蒸し','지고쿠무시','온천 김으로 찐 채소, 해산물, 고기']],more:'직접 쪄 먹기',m:[['해산물 세트','海鮮セット'],['고기 세트','肉セット'],['돼지고기 찰밥','豚肉ちまき']]},
+ koubou:{a:'kannawa',ic:'steamer',k:'sea meat rice',name:'지옥찜공방',jp:'地獄蒸し工房 鉄輪',sub:'온천 김에 직접 쪄 먹기',h:'10:00-19:00',ok:1,taxi:'koubou',min:5,note:'번호표를 받고 기다려요',wait:'90분 넘게 기다릴 수도 있어요<br>번호표 받고 다른 곳에 다녀와도 돼요',map:'地獄蒸し工房 鉄輪',r:[['지옥찜','地獄蒸し','지고쿠무시','온천 김으로 찐 채소, 해산물, 고기']],more:'직접 쪄 먹기',m:[['해산물 세트','海鮮セット'],['고기 세트','肉セット'],['돼지고기 찰밥','豚肉ちまき']]},
  amami:{a:'kannawa',ic:'soup',k:'noodle rice snack',name:'아마미차야',jp:'別府甘味茶屋',sub:'수제비 된장국, 닭튀김, 떡',h:'10:00-21:00',ok:1,taxi:'amami',min:5,map:'別府甘味茶屋',r:[['닭튀김','とり天','토리텐','얇은 튀김옷, 새콤한 간장'],['수제비 된장국','だんご汁','단고지루','납작한 수제비와 채소 듬뿍'],['콩가루 수제비떡','やせうま','야세우마','콩가루와 설탕을 묻힌 떡']],m:[['새우튀김 주먹밥','天むすび'],['매실 멸치 죽','梅しらす雑炊'],['단팥죽','田舎ぜんざい']]},
  umicafe:{a:'kannawa',ic:'pudding',k:'noodle snack',name:'우미지옥 카페',at:'우미지옥 안',jp:'カフェテリア海',sub:'우동, 짬뽕, 찜 푸딩',h:'08:00-17:00',taxi:'umi',min:5,map:'海地獄 別府',r:[['찜 푸딩','地獄蒸し焼きプリン','지고쿠무시야키 푸린','온천 김으로 찐 진한 달걀 푸딩'],['수제비 된장국','だんご汁','단고지루','납작한 수제비와 채소 듬뿍']],more:'우동, 짬뽕',m:[['우동','釜揚げうどん'],['짬뽕','ちゃんぽん']]},
  rokusei:{a:'town',ic:'noodle',k:'noodle',name:'로쿠세이',jp:'六盛 松原本店',sub:'벳푸냉면',h:'11:30-14:00',taxi:'rokusei',min:15,map:'六盛 松原本店',r:[['벳푸냉면','冷麺','레이멘','쫄깃한 면에 소고기, 김치']],more:'라멘',m:[['따뜻한 냉면','温麺'],['간장 라멘','中華そば'],['된장 라멘','みそラーメン'],['김치 라멘','キムチラーメン'],['주먹밥','おにぎり']]},
@@ -761,7 +781,7 @@ const mapUrl=q=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 DAYS.forEach(d=>d.items.forEach((it,i)=>{it.id=d.id+'.'+i;}));
 let tab='plan', day=todayId(), city='sasebo', kind='all', seg='list';
 /* 점심을 고르면 그날 일정이 맞춰 바뀜 */
-const picked=c=>{const k=store.get('pick:'+c); return k&&EAT[k]?k:'';};
+const picked=c=>{const v=store.get('pick:'+c), k=v===null?LIKE[c]:v; return k&&EAT[k]?k:'';};
 const itemsOf=d=>{const x=d.items, i=x.findIndex(y=>y.lunch); if(i<0)return x;
  const k=picked(d.city), p=EAT[k], L=(time,end)=>p?{time,end,ic:p.ic,name:'점심',sub:p.name,go:'eat:'+k}:{time,end,ic:'meal',name:'점심',todo:'식당 고르기',city:d.city};
  if(p&&p.a==='mall')return [...x.slice(0,i),{...x[i+1],time:'13:00',end:'13:20'},L('13:20','14:20'),...x.slice(i+2)];
@@ -799,7 +819,7 @@ const V={
   const L=light(), deep=`style="--deep:${L.sea[2]}"`;
   return `<header class="hero" ${deep}>${scene(d,L)}<div class="head"><h2>${d.title}</h2><p>${d.when}</p></div></header>
   <div class="pin" ${deep}><div class="line" role="group" aria-label="날짜"><svg class="rt" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="${ROUTE}"/></svg><i class="sh" style="left:${DAYS.findIndex(x=>x.id===day)*25+12.5}%">${mini}</i>${DAYS.map(x=>`<button data-day="${x.id}" aria-pressed="${x.id===day}"><b>${x.n}</b>${x.place}</button>`).join('')}</div>${dead}</div>
-  <div class="day">${items.map((it,i)=>row(it,mark(it,i))).join('')}</div>`},
+  <div class="day">${items.map((it,i)=>row(it,mark(it,i))+(it.late?`<button class="late" data-go="late:${it.late}">${ic('clock')}<b>늦어지면</b><i class="go"></i></button>`:'')).join('')}</div>`},
  eat(){const c=city, areas=Object.entries(AREA).filter(([,a])=>a.city===c);
   const n=CITY[c][0];
   return `${hd('eat',n+' 맛집')}${tabs(Object.entries(CITY).map(([k,x])=>[k,...x]),c,'city','도시')}
@@ -833,11 +853,15 @@ const signs=xs=>`<div class="signs">${xs.map(([a,b])=>`<div><b lang="ja"${a.leng
 const facts=f=>f&&f.length?`<dl class="facts">${f.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`:'';
 const links=(map,tel)=>{const m=map?`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(map)}">${ic('pin')}지도</a>`:'', t=tel?`<button class="btn" data-tel="${tel[1]}">전화번호 복사</button>`:''; return m&&t?`<div class="two">${m}${t}</div>`:m+t;};
 const showBtn=(k,t,i='talk',main=1)=>`<button class="btn${main?' main':''}" data-go="say:${k}">${ic(i)}${t}</button>`;
+const steps=w=>`<ol class="way">${w.steps.map(([a,b],i)=>`<li><b>${i+1}</b><span><strong>${a}</strong><small>${b}</small></span></li>`).join('')}</ol>`;
 const R={
  ship(){return wrap('배 안내',`<div class="cut"><h2>배 안내</h2><p>이스턴 비너스</p>${cutaway(SHIP.tag)}</div><div class="fls">${SHIP.floor.map(([f,xs])=>`<section class="fl" aria-label="${f}"><b>${f}</b><div>${xs.map(([i,a,b,w])=>`<div>${ic(i)}<span><strong>${a}${w?`<em>${w}</em>`:''}</strong>${b?`<small>${b}</small>`:''}</span></div>`).join('')}</div></section>`).join('')}</div><h3>알아 두기</h3>${facts(SHIP.facts)}
   <div class="care" style="margin-top:20px"><b>${ic('warn')}주의사항</b>바다 위에서는 ${WARN.sea[1]}</div>`)},
- way(k){const w=WAY[k]; return wrap(w.name,`<div class="pic">${WAYMAP[k]()}</div><div class="ttl">${w.time?`<p class="tm">${w.time}</p>`:''}<h2>${w.name}</h2><p>${w.sub}</p></div><ol class="way">${w.steps.map(([a,b],i)=>`<li><b>${i+1}</b><span><strong>${a}</strong><small>${b}</small></span></li>`).join('')}</ol>${facts(w.facts)}
-  <div class="acts">${w.taxi?showBtn('call','직원에게 택시 부탁하기','taxi'):showBtn(w.say,'직원에게 길 물어보기')}${links(w.map)}</div>`)},
+ way(k){const w=WAY[k]; return wrap(w.name,`<div class="pic">${WAYMAP[k]()}</div><div class="ttl"><p class="tm">${w.time}</p><h2>${w.name}</h2><p>${w.sub}</p></div>${steps(w)}${facts(w.facts)}
+  <div class="acts">${showBtn(w.say,'직원에게 길 물어보기')}${links(w.map)}</div>`)},
+ late(k){const d=DAYS.find(x=>x.id===k), xs=LATE[k](picked(d.city));
+  return wrap('늦어지면',`${topper(ARTOF.ship,'늦어지면',`${d.place}에서 택시 타는 시각으로 고르기`,undefined,9)}${xs.map(([a,b,t,f])=>`<section class="lt"><h3>${a}</h3><p>${b}</p>${t?`<ul>${t.map(([h,n,s,g])=>`<li><time>${h}</time><span><strong>${n}</strong>${s?`<small>${s}</small>`:''}</span>${g?`<button class="say" data-go="say:${g}" aria-label="${n} 택시 기사님께 보여주기">보여주기</button>`:''}</li>`).join('')}</ul>`:''}${facts(f)}</section>`).join('')}
+  <div class="care" style="margin-top:20px"><b>${ic('warn')}16:00까지 꼭 배로</b>18:00보다 일찍 떠난 날도 있어요</div>`)},
  place(k){const [d,i]=k.split('.'), p=DAYS.find(x=>x.id===d).items[+i];
   return wrap(p.name,`${topper(ARTOF[p.ic],p.name,p.sub,p.time)}${p.intro?`<p class="intro">${p.intro}</p>`:''}${facts(p.facts)}
   <div class="acts">${p.say?showBtn(p.say,'직원에게 보여주기'):''}${p.way?`<button class="btn" data-go="way:${p.way}">${ic('walk')}수족관에서 가는 길</button>`:''}${p.taxi?links(p.map).replace('"btn"','"btn main"')+showBtn(p.taxi,'택시 기사님께 보여주기','taxi',0):''}${p.stand?`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(p.stand)}">${ic('pin')}택시 타는 곳 지도</a>`:''}${p.shop?`<button class="btn" data-go="eat:${p.shop}">${ic('meal')}안에 있는 카페</button>`:''}${p.taxi?'':links(p.map,p.tel)}</div>${p.tel?note(CALL):''}
@@ -846,7 +870,7 @@ const R={
  eat(k){const p=EAT[k], A=AREA[p.a], on=picked(A.city)===k, [c,dt]=CITY[A.city];
   return wrap(p.name,`${shopTop(A.city,p)}${p.r?`<section class="good"><h3>추천</h3>${p.r.map(([a,j,snd,t])=>`<div><strong>${a}</strong><em>${t}</em><small><span lang="ja">${j}</span> ${snd}</small></div>`).join('')}</section>`:''}${facts([['간판',`<span lang="ja">${p.jp}</span>`],[hours(p)[0],hours(p)[1]+(p.note?`<br><span style="font-weight:500">${p.note}</span>`:'')],['어디',p.at?`${c}, ${p.at}`:`${A.name.startsWith(c)?'':c+', '}${A.name}${p.where?', '+p.where:''}`]])}
   <div class="acts"><button class="btn${on?' on':''}" data-pick="${k}" aria-pressed="${on}">${ic('cal')}${on?'내 일정에 넣었어요':'내 일정에 넣기'}</button>${p.taxi?showBtn(p.taxi,'택시 기사님께 보여주기','taxi'):''}${links(p.map)}</div>
-  ${p.ok?'':`<div class="care"><b>${ic('warn')}주의사항</b>${dt}에 쉴 수도 있어요</div>`}
+  ${p.ok&&!p.wait?'':`<div class="care"><b>${ic('warn')}주의사항</b>${p.wait||dt+'에 쉴 수도 있어요'}</div>`}
   <h3>${p.r?'다른 음식':'대표 음식'}</h3>${p.m.map(([a,j])=>`<div class="shop"><strong>${a}</strong><small lang="ja">${j}</small></div>`).join('')}
   ${p.signs?`<h3>식당 간판</h3>${signs(p.signs)}`:''}
   <h3>식당에서 쓰는 말</h3>${['four','photomenu','best','thisone','pay'].map(phrase).join('')}`)},
@@ -855,9 +879,12 @@ const R={
   const g=[...t.g.map(x=>x[0]),...(t.hear?['직원이 하는 말']:[])];
   return wrap(t.name,`${catTop(t)}<div class="chips${g.length<4?' few':''}">${g.map((x,i)=>`<button data-jump="${i}">${x}</button>`).join('')}</div>${t.g.map(([h,ks])=>`<h3>${h}</h3>${ks.map(phrase).join('')}`).join('')}
   ${t.hear?`<h3>직원이 하는 말</h3>${t.hear.map(([s,m,,r],i)=>`<div class="hear"><div><b>${s}</b><p>${m}</p></div>${vo('hear_'+t.id+i,m)}${r?`<button class="btn2" data-go="say:${r}">대답: ${SAY[r][0]}</button>`:''}</div>`).join('')}`:''}`)},
- say(id){const [k,from]=id.split('@'), [ko,jp,snd]=SAY[k], fee=RIDE[id]||RIDE[k], taxi=/まで/.test(jp)&&!/^[a-z]+\d+$/.test(k);
-  return wrap(ko,`<p class="ko">${ko}${!fee?'':fee.includes('<br>')?pts(fee):`<br>${fee}`}</p><p class="jp" lang="ja"><span>${jp.split('|').map(w=>`<span>${w}</span>`).join('<wbr>')}</span></p><p class="snd">${snd}</p>
-  <div class="acts" style="padding-bottom:0"><button class="btn main" data-voice="${k}">${ic('sound')}소리로 들려주기</button>${WAY[from]?`<button class="btn" data-go="way:${from}">${ic('pin')}택시 타는 곳</button>`:''}${taxi?showBtn('call','택시가 안 보이면','taxi',0):''}</div>`,'card')}
+ say(id){const [k,from]=id.split('@'), w=WAY[from], [ko,jp,snd]=SAY[k], fee=RIDE[id]||RIDE[k], taxi=/まで/.test(jp)&&!/^[a-z]+\d+$/.test(k);
+  const big=`<p class="jp" lang="ja"><span>${jp.split('|').map(x=>`<span>${x}</span>`).join('<wbr>')}</span></p>`;
+  if(w)return wrap(ko,`<p class="ko">${ko}</p>${big}<div class="sr"><p class="snd">${snd}</p>${vo(k,ko)}</div>
+  <div class="ttl"><h2>${w.name}</h2><p>${w.sub}</p></div><div class="pic">${WAYMAP[from]()}</div>${steps(w)}${facts(fee?[['요금',fee],...w.facts]:w.facts)}<div class="acts">${showBtn('call','직원에게 택시 부탁하기','taxi',0)}${links(w.map)}</div>`,'card st');
+  return wrap(ko,`<p class="ko">${ko}${!fee?'':fee.includes('<br>')?pts(fee):`<br>${fee}`}</p>${big}<p class="snd">${snd}</p>
+  <div class="acts" style="padding-bottom:0"><button class="btn main" data-voice="${k}">${ic('sound')}소리로 들려주기</button>${taxi?showBtn('call','택시가 안 보이면','taxi',0):''}</div>`,'card')}
 };
 
 /* 일본어 음성: 한 파일(#mp3)에 이어 붙여 두고 표현마다 잘라 튼다 */
