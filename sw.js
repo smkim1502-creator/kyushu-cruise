@@ -1,5 +1,5 @@
 /* 앱 파일을 휴대폰에 저장해 두고 인터넷 없이도 연다. 새 내용은 열 때 받아 두고 다음에 열 때 보여 준다 */
-const V='1617f4334f', CORE='kc-'+V, FONT='kc-font';
+const V='cbb2bbf6c3', CORE='kc-'+V, FONT='kc-font';
 const FILES=['./','manifest.webmanifest','icon-192.png','icon-512.png','icon-mask.png','icon-180.png'];
 addEventListener('install',e=>e.waitUntil((async()=>{
   const box=await caches.open(CORE);
