@@ -409,8 +409,9 @@ const LATE={
 /* 5번가 가게: 1월 1일 영업 */
 const MALL=[['규슈 과자 선물','九州銘菓','동쪽 1층'],['100엔숍 세리아','セリア','테라스 2층'],['300엔 잡화 3코인즈','3COINS+plus','동쪽 1층'],['약국 코코카라파인','ココカラファイン','동쪽 1층'],['수입 과자와 커피 칼디','カルディ','동쪽 1층'],['무인양품','無印良品','동쪽 1층']];
 /* 현금 뽑는 곳: 사세보 5번가 화면에만 보여 준다 */
-const CASH=[['5번가 안 ATM',[['어디','동쪽 1층<br>미스터도넛 뒤'],['가까운 문','<span lang="ja">エレナ口</span>'],['간판','<span lang="ja">セブン銀行</span>'],['시간','<span class="nb">8:00-21:00</span>']],'5번가 ATM 지도','セブン銀行ATM させぼ五番街'],
- ['세븐일레븐',[['어디','5번가에서<br>걸어서 5분'],['시간','24시간']],'세븐일레븐 지도','セブンイレブン 佐世保万津6区店']];
+const CASH=[{n:'5번가 안 ATM',pic:'atm',steps:[['1층 미스터도넛 앞으로','규슈 과자 선물 가게 맞은편이에요'],['미스터도넛 왼쪽 통로로','끝에 밖으로 나가는 문이 보여요'],['문 앞에서 오른쪽','초록 글씨 <span lang="ja">セブン銀行</span> 기계예요']],
+  facts:[['시간','<span class="nb">8:00-21:00</span>'],['밖에서 찾기','찻길 쪽 창문에<br><span lang="ja">ATMコーナー</span>']]},
+ {n:'세븐일레븐',facts:[['어디','5번가에서<br>걸어서 5분'],['시간','24시간']],map:['세븐일레븐 지도','セブンイレブン 佐世保万津6区店']}];
 
 /* ───────── 식당 ───────── m: 음식 [이름, 일본어], r: 추천 [이름, 메뉴판 일본어, 소리, 설명] ───────── */
 const CITY={sasebo:['사세보','1월 1일'],beppu:['벳푸','1월 2일']};
@@ -732,6 +733,21 @@ const WAYMAP=(()=>{const W='#fff', S='#d5dfe9', B='#1c4f9c', G='#5b86ab', SEA='#
  ${dots(way)}${dots('M202 128V108')}${pa('M191 108l11-16 11 16z',B)}
  ${tag(160,58,'유람선','end')}${tag(104,220,'유람선 터미널')}${tag(304,172,'가게')}${tag(64,410,'수족관')}${tag(186,322,'기념품 가게','end')}${tag(296,402,'광장')}
  ${no(1,246,378)}${no(2,326,346)}${no(3,326,240)}${no(4,222,234)}${no(5,202,184)}${no(6,202,130)}`);},
+ /* 5번가 동쪽 1층 → ATM. 걷는 방향이 위쪽. 공식 층 안내도를 찻길이 위로 오게 돌린 것. 창문, 계단 문, 구름다리는 거리 사진(2024년 5월) 자리 */
+ atm(){const way='M232 328H98V166H158V188', K='#dfe3e9', L='#e9dfc8', M='#8b9bad';
+  return map(452,'미스터도넛에서 ATM까지 가는 길. 미스터도넛 왼쪽 통로로 가면 밖으로 나가는 문이 보이고, 문 앞에서 오른쪽에 ATM이 있음',`${pa('M0 0H360V452H0z','#e6d3b2')}${pa('M0 128H360V452H0z','#fffaf0')}
+ ${pa('M0 128h62v324H0z',L)}${pa('M334 128h26v324h-26z',L)}
+ ${ln(way,'#e3ecf7',34)}
+ ${pa('M124 226h60v51h-60z',K)}${pa('M232 128h50v98h-50z',K)}${pa('M124 128h108v98H124z','#d3ecdc')}${ln('M98 166H158V188','#fff',22)}
+ ${[126,150,174,198].map(x=>pa(`M${x} 197h17v27h-17z`,x===150?'#1f8a4c':'#a7b1be')+pa(`M${x+3} 201h11v8h-11z`,'#fff')).join('')}
+ ${shop(182,243,10,'#d2281d')}${shop(182,374,10,'#f07a13')}
+ ${road(36,44)}
+ ${pa('M74 102h48v26H74z','#fff')}${ln('M74 104h48M74 112h48M74 120h48','#b08a62',2.600)}
+ ${ln('M0 128H72M124 128H282M330 128H360',M,8)}${ln('M134 128H224','#bfe3f5',8)}
+ ${pa('M282 0h48v136h-48z','#cbd3dc')}${ln('M282 0v136M330 0v136',M,3)}${ln('M288 16h36M288 40h36M288 88h36M288 112h36','#fff',2)}
+ ${dots(way)}
+ ${tag(140,24,'스타벅스 쪽')}${tag(150,64,'찻길')}${tag(306,70,'구름다리')}${tag(98,98,'문 エレナ口')}${tag(204,172,'ATM')}${tag(257,184,'복권')}${tag(31,300,'슈퍼')}${tag(232,298,'미스터도넛')}${tag(232,430,'규슈 과자 선물')}
+ ${no(1,232,328)}${no(2,98,262)}${no(3,158,166)}`);},
  /* 유람선 터미널 → 택시 타는 곳. 택시 자리는 나무 지붕 정류장의 동쪽 옆 */
  pearl(){const way='M64 170V180Q64 200 84 200H298Q318 200 318 220V252';
   return map(372,'유람선에서 택시 타는 곳까지 가는 길. 가게를 왼쪽에 두고 걷다가 가게가 끝나면 오른쪽 찻길로, 나무 지붕 정류장 옆',`${ln('M20 24h40M44 34h30M312 28h34M190 40h36M112 26h30','#fff',2.400,'opacity=".6"')}
@@ -886,7 +902,7 @@ const R={
   return wrap(p.name,`${topper(ARTOF[p.ic],p.name,p.sub,p.time)}${p.intro?`<p class="intro">${p.intro}</p>`:''}${facts(p.facts)}
   ${p.says?`<h3>직원에게 보여주기</h3>${p.says.map(phrase).join('')}`:''}<div class="acts">${p.way?`<button class="btn" data-go="way:${p.way}">${ic('walk')}수족관에서 가는 길</button>`:''}${p.shop?`<button class="btn" data-go="eat:${p.shop}">${ic('meal')}안에 있는 카페</button>`:''}${links(p.map,p.tel)}</div>${p.tel?note(CALL):''}
   ${p.warn?`<div class="care"><b>${ic('warn')}주의사항</b>${WARN[p.warn][1]}</div>`:''}
-  ${p.shops?`<h3>들러 볼 가게<small>10:00-19:00</small></h3>${MALL.map(([a,b,c])=>`<div class="shop"><strong>${a}</strong><small>${c}, ${b}</small></div>`).join('')}${CASH.map(([n,f,a,q])=>`<h3>현금 뽑는 곳<small>${n}</small></h3>${facts(f)}<div class="acts"><a class="btn" target="_blank" rel="noopener" href="${mapUrl(q)}">${ic('pin')}${a}</a></div>`).join('')}<div class="care" style="margin-top:20px"><b>${ic('warn')}주의사항</b>${pts(`${NOHOME.map(x=>x.replace('<br>','\u00a0')).join(', ')}는 한국에 못 가져와요<br>면세는 여권 사본, 내릴 때 받은 상륙 허가서가 필요해요<br>벳푸항에서 확인해야 세금을 돌려줘요`)}</div><div class="acts"><button class="btn" data-go="cat:shop">${ic('talk')}쇼핑할 때 쓰는 말</button></div>`:''}`)},
+  ${p.shops?`<h3>들러 볼 가게<small>10:00-19:00</small></h3>${MALL.map(([a,b,c])=>`<div class="shop"><strong>${a}</strong><small>${c}, ${b}</small></div>`).join('')}${CASH.map(c=>`<h3>현금 뽑는 곳<small>${c.n}</small></h3>${c.pic?`<div class="pic">${WAYMAP[c.pic]()}</div><div style="height:20px"></div>${steps(c)}`:''}${facts(c.facts)}${c.map?`<div class="acts"><a class="btn" target="_blank" rel="noopener" href="${mapUrl(c.map[1])}">${ic('pin')}${c.map[0]}</a></div>`:''}`).join('')}<div class="care" style="margin-top:20px"><b>${ic('warn')}주의사항</b>${pts(`${NOHOME.map(x=>x.replace('<br>','\u00a0')).join(', ')}는 한국에 못 가져와요<br>면세는 여권 사본, 내릴 때 받은 상륙 허가서가 필요해요<br>벳푸항에서 확인해야 세금을 돌려줘요`)}</div><div class="acts"><button class="btn" data-go="cat:shop">${ic('talk')}쇼핑할 때 쓰는 말</button></div>`:''}`)},
  eat(k){const p=EAT[k], A=AREA[p.a], on=picked(A.city)===k, [c,dt]=CITY[A.city];
   return wrap(p.name,`${shopTop(A.city,p)}${p.r?`<section class="good"><h3>추천</h3>${p.r.map(([a,j,snd,t])=>`<div><strong>${a}</strong><em>${t}</em><small><span lang="ja">${j}</span> ${snd}</small></div>`).join('')}</section>`:''}${facts([['간판',`<span lang="ja">${p.jp}</span>`],[hours(p)[0],hours(p)[1]+(p.note?`<br><span style="font-weight:500">${p.note}</span>`:'')],...(p.waited?[p.waited]:[]),['어디',p.at?`${c}, ${p.at}`:`${A.name.startsWith(c)?'':c+', '}${A.name}${p.where?', '+p.where:''}`]])}
   <div class="acts"><button class="btn${on?' on':''}" data-pick="${k}" aria-pressed="${on}">${ic('cal')}${on?'내 일정에 넣었어요':'내 일정에 넣기'}</button>${p.taxi?showBtn(p.taxi,'택시 기사님께 보여주기','taxi'):''}${links(p.map)}</div>
