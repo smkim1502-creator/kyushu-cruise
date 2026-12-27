@@ -354,12 +354,12 @@ const DAYS=[
   ride('09:20','09:40','aqua@sasebo','수족관까지','택시 15분'),
   {time:'09:40',end:'10:10',ic:'fish',name:'수족관',sub:'우미키라라',says:['aqua4','dolphin','va2'],intro:'이 바다에 사는 물고기와 해파리를 봐요',facts:[['값','네 명 5,660엔'],['할인','어머니 여권 사본 보여주기']],map:'九十九島水族館 海きらら'},
   {time:'10:20',end:'10:40',ic:'dolphin',name:'돌고래 쇼',sub:'10:10까지 앉기',says:['dolphin','va2','vb4'],facts:[['어디','수족관 2층']]},
-  {time:'11:20',end:'11:30',ic:'walk',name:'유람선 타러 가기',sub:'걸어서 5분',go:'way:boat'},
+  {time:'11:20',end:'11:30',ic:'walk',name:'유람선 타러 가기',sub:'걸어서 3분',go:'way:boat'},
   {time:'12:00',end:'12:50',ic:'boat',name:'유람선',way:'boat',sub:'11:30부터 줄 서기',says:['boatrun','boat4','boatnext','boatline','va2'],intro:'크고 작은 섬 208개 사이를 지나요',facts:[['타는 곳','유람선 터미널<br>해산물 시장 옆'],['일본어','<span lang="ja"><span class="nb">遊覧船</span><wbr><span class="nb">ターミナル</span></span>'],['값','네 명 8,800엔'],['시간','50분']],warn:'boat',tel:['0956-28-4187','+81956284187'],map:'九十九島遊覧船パールクィーン'},
   {lunch:1,time:'13:00',end:'13:50'},
   ride('14:00','14:20','gobangai@pearl','5번가까지','택시 15분'),
   {time:'14:20',end:'15:30',ic:'bag',name:'쇼핑',sub:'사세보 5번가',shops:1,map:'させぼ五番街'},
-  {time:'15:30',end:'18:00',ic:'ship',name:'배로 돌아가기',sub:'걸어서 20분쯤',go:'way:port'},
+  {time:'15:30',end:'18:00',ic:'ship',name:'배로 돌아가기',sub:'걸어서 12분쯤',go:'way:port'},
   {time:'18:30',end:'21:00',tm:'저녁',ic:'meal',name:'배에서 식사',sub:'7층 식당',go:'ship:in'}]},
  {id:'d2',land:'beppu',date:'2027-01-02',n:'2',wk:'토',place:'벳푸',when:'1월 2일 토요일',title:'벳푸',city:'beppu',dead:[['16:00','16:00까지 배로'],['18:00','지금 바로 배로','18:00 출발']],items:[
   {time:'08:00',end:'09:00',ic:'ship',name:'벳푸 도착',sub:'9:00-9:30에 도착할 수 있어요<br>아침 먹고 여권 사본,<br>방 카드 챙기기',late:'d2'},
@@ -388,20 +388,20 @@ const SHIP={floor:[
  tag:[[11,'pool','수영장',165],[11,'onsen','목욕탕',255],[10,'ball','운동장',108],[9,'mic','노래방',112],[8,'sound','공연장',99],[7,'meal','식당',92],[7,'bag','면세점',171],[7,'donut','간식',250],[6,'film','영화관',266],[5,'phone','프런트',212],[4,'aid','의무실',223]],
  facts:[['여권','배에 맡기고<br>사본으로 내리기'],['방 카드','방 열쇠, 배 안 결제'],['저녁 시간','방 카드에 있어요'],['공연 시간<br>시설 시간','매일 방에 오는 신문에 있어요'],['팁과 세금','네 명 37만 원쯤'],['돈 내기','마지막 날 신용카드로'],['와이파이','휴대폰 한 대에 30달러']]};
 /* 걸어가는 길: 그림의 번호와 같은 차례 */
-const WAY={boat:{name:'유람선 타러 가기',sub:'수족관에서 걸어서 5분',time:'11:20',say:'va3',map:'九十九島パールシーリゾートターミナルビル',steps:[['수족관에서 나가기','들어온 문이 있는 쪽으로'],['광장에서 왼쪽으로','기념품 가게를 지나면 광장이에요'],['가게 앞에서 또 왼쪽으로','가게는 오른쪽, 숲은 왼쪽'],['가게가 끝나면 오른쪽 건물로','낮은 갈색 건물, 벽에 큰 그림이 있어요'],['그림 오른쪽 유리문으로 들어가기','안에서 표 사기, 네 명 8,800엔'],['11:30부터 줄 서서 하얀 배 타기','배로 가는 다리는 비탈이에요']],
+const WAY={boat:{name:'유람선 타러 가기',sub:'수족관에서 걸어서 3분',time:'11:20',say:'va3',map:'九十九島パールシーリゾートターミナルビル',steps:[['수족관에서 나가기','들어온 문이 있는 쪽으로'],['광장에서 왼쪽으로','기념품 가게를 지나면 광장이에요'],['가게 앞에서 또 왼쪽으로','가게는 오른쪽, 숲은 왼쪽'],['가게가 끝나면 오른쪽 건물로','낮은 갈색 건물, 벽에 큰 그림이 있어요'],['그림 오른쪽 유리문으로 들어가기','안에서 표 사기, 네 명 8,800엔'],['11:30부터 줄 서서 하얀 배 타기','배로 가는 다리는 비탈이에요']],
  facts:[['간판','<span lang="ja"><span class="nb">遊覧船</span><wbr><span class="nb">ターミナル</span></span>'],['바닥','계단 없는 돌길'],['화장실','터미널 안에 있어요']]},
- port:{name:'배로 돌아가기',sub:'사세보 5번가에서 걸어서 20분쯤',time:'15:30',map:'佐世保港国際ターミナルビル',cab:'miura',stand:'新みなとターミナルタクシー乗り場',steps:[['5번가에서 바닷가로 나가기','스타벅스 앞이 바다예요'],['바다를 보고 왼쪽으로','바다를 오른쪽에 두고 걸어요'],['길이 좁아져도 난간 따라가기','벽돌길만 따라가면 돼요'],['갈색 건물 유리문으로 들어가기','닫혔으면 왼쪽 샛길로 돌아서<br>찻길 쪽 문으로']],
+ port:{name:'배로 돌아가기',sub:'사세보 5번가에서 걸어서 12분쯤',time:'15:30',map:'佐世保港国際ターミナルビル',cab:'miura',stand:'新みなとターミナルタクシー乗り場',steps:[['5번가에서 바닷가로 나가기','스타벅스 앞이 바다예요'],['바다를 보고 왼쪽으로','바다를 오른쪽에 두고 걸어요'],['길이 좁아져도 난간 따라가기','벽돌길만 따라가면 돼요'],['갈색 건물 유리문으로 들어가기','닫혔으면 왼쪽 샛길로 돌아서<br>찻길 쪽 문으로']],
   facts:[['건물 간판','<span lang="ja"><span class="nb">佐世保港</span><wbr><span class="nb">国際ターミナル</span></span>'],['택시','5번가 길 건너<br>유리 건물 앞'],['택시 간판','<span lang="ja"><span class="nb">新みなと</span><wbr><span class="nb">ターミナル</span></span>']]},
  /* 택시 타는 곳: 일정의 택시 줄 '목적지@여기'를 누르면 일본어 카드 아래에 바로 나온다 */
- sasebo:{name:'택시 타는 곳',sub:'사세보 배 앞',taxi:1,map:'佐世保港国際ターミナルビル',steps:[['배에서 내려 국제터미널로','여권 사본 확인과 짐 검사'],['바다 반대쪽 문으로 나가기','바로 앞이 찻길이에요'],['문 앞 찻길에서 타기','택시가 길가에 서 있어요']],facts:[['없으면','직원에게 부탁하거나 GO로 부르기'],['다른 곳','사세보역 앞<br>걸어서 15분쯤']]},
- pearl:{name:'택시 타는 곳',sub:'유람선에서 걸어서 5분',taxi:1,map:'33.16151,129.68088',steps:[['가게를 왼쪽에 두고 걷기','유람선 타러 온 길을 되돌아가요'],['가게가 끝나면 오른쪽 찻길로','하얀 건물 navis가 마지막 가게예요'],['나무 지붕 정류장 옆에서 타기','정류장에서 수족관 반대쪽이에요']],facts:[['간판','<span lang="ja"><span class="nb">タクシー</span><wbr><span class="nb">のりば</span></span>'],['없으면','가게 직원에게 부탁하거나 GO로 부르기']]},
+ sasebo:{name:'택시 타는 곳',sub:'사세보 배 앞',taxi:1,map:'佐世保港国際ターミナルビル',steps:[['배에서 내려 국제터미널로','여권 사본 확인과 짐 검사'],['바다 반대쪽 문으로 나가기','바로 앞이 찻길이에요'],['문 앞 찻길에서 타기','택시가 길가에 서 있어요']],facts:[['없으면','직원에게 부탁하거나 GO로 부르기'],['다른 곳','사세보역 앞<br>걸어서 10분쯤']]},
+ pearl:{name:'택시 타는 곳',sub:'유람선에서 걸어서 3분',taxi:1,map:'33.16151,129.68088',steps:[['가게를 왼쪽에 두고 걷기','유람선 타러 온 길을 되돌아가요'],['가게가 끝나면 오른쪽 찻길로','하얀 건물 navis가 마지막 가게예요'],['나무 지붕 정류장 옆에서 타기','정류장에서 수족관 반대쪽이에요']],facts:[['간판','<span lang="ja"><span class="nb">タクシー</span><wbr><span class="nb">のりば</span></span>'],['없으면','가게 직원에게 부탁하거나 GO로 부르기']]},
  beppu:{name:'택시 타는 곳',sub:'벳푸 배 앞',taxi:1,map:'33.30840,131.50370',steps:[['배에서 내려 하얀 건물 쪽으로','배 바로 앞에 있어요'],['건물 옆 주차장에서 타기','안 보이면 직원에게 물어보기']],facts:[['없으면','직원에게 부탁하거나 GO로 부르기']]}};
 /* 배에서 늦게 내렸을 때: [언제, 어떻게, [[시각, 할 일, 설명, 누르면 열 화면]]]. 왔던 곳으로 되돌아가지 않고, 몇 곳을 뺀 뒤 원래 일정에 합친다 */
 const LATE={
  d1:[
   ['9:40 전에 택시 타면','일정 그대로 하기'],
   ['9:40 지나면','돌고래 쇼 빼기',[['바로','수족관까지','택시 15분','say:aqua@sasebo'],['11:20','일정 그대로','유람선 타러 가기부터']]],
-  ['10:30 지나면','돌고래 쇼와 수족관 빼기',[['바로','수족관 앞까지','택시 15분','say:aqua@sasebo'],['이어서','유람선 타러 가기','걸어서 5분','way:boat'],['12:00','일정 그대로','유람선부터']]]],
+  ['10:30 지나면','돌고래 쇼와 수족관 빼기',[['바로','수족관 앞까지','택시 15분','say:aqua@sasebo'],['이어서','유람선 타러 가기','걸어서 3분','way:boat'],['12:00','일정 그대로','유람선부터']]]],
  d2:[
   ['10:00 전에 택시 타면','일정 그대로 하기'],
   ['10:00 지나면','우미지옥 짧게 보기',[['바로','우미지옥까지','택시 10-15분','say:umi@beppu'],['11:00','온천까지','택시 5분','say:hyotan@umi'],['11:30','일정 그대로','가족탕부터']]],
@@ -409,7 +409,8 @@ const LATE={
 /* 5번가 가게: 1월 1일 영업 */
 const MALL=[['규슈 과자 선물','九州銘菓','동쪽 1층'],['100엔숍 세리아','セリア','테라스 2층'],['300엔 잡화 3코인즈','3COINS+plus','동쪽 1층'],['약국 코코카라파인','ココカラファイン','동쪽 1층'],['수입 과자와 커피 칼디','カルディ','동쪽 1층'],['무인양품','無印良品','동쪽 1층']];
 /* 현금 뽑는 곳: 사세보 5번가 화면에만 보여 준다 */
-const CASH={facts:[['어디','동쪽 1층<br>미스터도넛 옆'],['간판','<span lang="ja">セブン銀行</span>'],['시간','평소 <span class="nb">8:00-21:00</span>'],['닫혔으면','세븐일레븐, 24시간']],maps:[['세븐 ATM 지도','セブン銀行ATM させぼ五番街'],['세븐일레븐 지도','セブンイレブン 佐世保万津6区店']]};
+const CASH=[['5번가 안 ATM',[['어디','동쪽 1층<br>미스터도넛 뒤'],['가까운 문','<span lang="ja">エレナ口</span>'],['간판','<span lang="ja">セブン銀行</span>'],['시간','<span class="nb">8:00-21:00</span>']],'5번가 ATM 지도','セブン銀行ATM させぼ五番街'],
+ ['세븐일레븐',[['어디','5번가에서<br>걸어서 5분'],['시간','24시간']],'세븐일레븐 지도','セブンイレブン 佐世保万津6区店']];
 
 /* ───────── 식당 ───────── m: 음식 [이름, 일본어], r: 추천 [이름, 메뉴판 일본어, 소리, 설명] ───────── */
 const CITY={sasebo:['사세보','1월 1일'],beppu:['벳푸','1월 2일']};
@@ -417,7 +418,7 @@ const CITY={sasebo:['사세보','1월 1일'],beppu:['벳푸','1월 2일']};
 const LIKE={};
 const AREA={
  pearl:{city:'sasebo',name:'수족관 옆',sub:'걸어서 가요'},
- mall:{city:'sasebo',name:'사세보 5번가',sub:'배까지 걸어서 20분쯤'},
+ mall:{city:'sasebo',name:'사세보 5번가',sub:'배까지 걸어서 12분쯤'},
  hyotan:{city:'beppu',name:'효탄온천 안',sub:'가족탕 바로 옆'},
  kannawa:{city:'beppu',name:'효탄온천 근처',sub:'택시로 가요'},
  town:{city:'beppu',name:'벳푸 시내',sub:'택시로 가요'}};
@@ -885,7 +886,7 @@ const R={
   return wrap(p.name,`${topper(ARTOF[p.ic],p.name,p.sub,p.time)}${p.intro?`<p class="intro">${p.intro}</p>`:''}${facts(p.facts)}
   ${p.says?`<h3>직원에게 보여주기</h3>${p.says.map(phrase).join('')}`:''}<div class="acts">${p.way?`<button class="btn" data-go="way:${p.way}">${ic('walk')}수족관에서 가는 길</button>`:''}${p.shop?`<button class="btn" data-go="eat:${p.shop}">${ic('meal')}안에 있는 카페</button>`:''}${links(p.map,p.tel)}</div>${p.tel?note(CALL):''}
   ${p.warn?`<div class="care"><b>${ic('warn')}주의사항</b>${WARN[p.warn][1]}</div>`:''}
-  ${p.shops?`<h3>들러 볼 가게<small>10:00-19:00</small></h3>${MALL.map(([a,b,c])=>`<div class="shop"><strong>${a}</strong><small>${c}, ${b}</small></div>`).join('')}<h3>현금 뽑는 곳</h3>${facts(CASH.facts)}<div class="acts">${CASH.maps.map(([a,q])=>`<a class="btn" target="_blank" rel="noopener" href="${mapUrl(q)}">${ic('pin')}${a}</a>`).join('')}</div><div class="care" style="margin-top:20px"><b>${ic('warn')}주의사항</b>${pts(`${NOHOME.map(x=>x.replace('<br>','\u00a0')).join(', ')}는 한국에 못 가져와요<br>면세는 여권 사본, 내릴 때 받은 상륙 허가서가 필요해요<br>벳푸항에서 확인해야 세금을 돌려줘요`)}</div><div class="acts"><button class="btn" data-go="cat:shop">${ic('talk')}쇼핑할 때 쓰는 말</button></div>`:''}`)},
+  ${p.shops?`<h3>들러 볼 가게<small>10:00-19:00</small></h3>${MALL.map(([a,b,c])=>`<div class="shop"><strong>${a}</strong><small>${c}, ${b}</small></div>`).join('')}${CASH.map(([n,f,a,q])=>`<h3>현금 뽑는 곳<small>${n}</small></h3>${facts(f)}<div class="acts"><a class="btn" target="_blank" rel="noopener" href="${mapUrl(q)}">${ic('pin')}${a}</a></div>`).join('')}<div class="care" style="margin-top:20px"><b>${ic('warn')}주의사항</b>${pts(`${NOHOME.map(x=>x.replace('<br>','\u00a0')).join(', ')}는 한국에 못 가져와요<br>면세는 여권 사본, 내릴 때 받은 상륙 허가서가 필요해요<br>벳푸항에서 확인해야 세금을 돌려줘요`)}</div><div class="acts"><button class="btn" data-go="cat:shop">${ic('talk')}쇼핑할 때 쓰는 말</button></div>`:''}`)},
  eat(k){const p=EAT[k], A=AREA[p.a], on=picked(A.city)===k, [c,dt]=CITY[A.city];
   return wrap(p.name,`${shopTop(A.city,p)}${p.r?`<section class="good"><h3>추천</h3>${p.r.map(([a,j,snd,t])=>`<div><strong>${a}</strong><em>${t}</em><small><span lang="ja">${j}</span> ${snd}</small></div>`).join('')}</section>`:''}${facts([['간판',`<span lang="ja">${p.jp}</span>`],[hours(p)[0],hours(p)[1]+(p.note?`<br><span style="font-weight:500">${p.note}</span>`:'')],...(p.waited?[p.waited]:[]),['어디',p.at?`${c}, ${p.at}`:`${A.name.startsWith(c)?'':c+', '}${A.name}${p.where?', '+p.where:''}`]])}
   <div class="acts"><button class="btn${on?' on':''}" data-pick="${k}" aria-pressed="${on}">${ic('cal')}${on?'내 일정에 넣었어요':'내 일정에 넣기'}</button>${p.taxi?showBtn(p.taxi,'택시 기사님께 보여주기','taxi'):''}${links(p.map)}</div>
